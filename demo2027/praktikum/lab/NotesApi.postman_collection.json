@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "ДЭ.Практикум — Notes API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Сначала штатные сценарии, затем отдельно 500."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:5080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Все заметки",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/notes",
+        "description": "Запустите локальный NotesApi с рабочей БД."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Valid JSON\", () => { pm.response.json(); });",
+              "pm.test(\"Array length 5\", () => pm.expect(pm.response.json()).to.be.an(\"array\").with.lengthOf(5));",
+              "pm.test(\"DTO fields\", () => { for (const n of pm.response.json()) { pm.expect(Object.keys(n).sort()).to.eql([\"content\",\"formatted_date\",\"id\",\"title_user\"]); pm.expect(n.id).to.be.a(\"number\"); pm.expect(n.title_user).to.be.a(\"string\"); pm.expect(n.content).to.be.a(\"string\"); pm.expect(n.formatted_date).to.match(/^\\d{2}\\.\\d{2}\\.\\d{4}$/); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Фильтр автора",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/notes?userId=1",
+        "description": "Запустите локальный NotesApi с рабочей БД."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Valid JSON\", () => { pm.response.json(); });",
+              "pm.test(\"Array length 3\", () => pm.expect(pm.response.json()).to.be.an(\"array\").with.lengthOf(3));",
+              "pm.test(\"DTO fields\", () => { for (const n of pm.response.json()) { pm.expect(Object.keys(n).sort()).to.eql([\"content\",\"formatted_date\",\"id\",\"title_user\"]); pm.expect(n.id).to.be.a(\"number\"); pm.expect(n.title_user).to.be.a(\"string\"); pm.expect(n.content).to.be.a(\"string\"); pm.expect(n.formatted_date).to.match(/^\\d{2}\\.\\d{2}\\.\\d{4}$/); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Пустой список",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/notes?userId=3",
+        "description": "Запустите локальный NotesApi с рабочей БД."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Valid JSON\", () => { pm.response.json(); });",
+              "pm.test(\"Array length 0\", () => pm.expect(pm.response.json()).to.be.an(\"array\").with.lengthOf(0));",
+              "pm.test(\"DTO fields\", () => { for (const n of pm.response.json()) { pm.expect(Object.keys(n).sort()).to.eql([\"content\",\"formatted_date\",\"id\",\"title_user\"]); pm.expect(n.id).to.be.a(\"number\"); pm.expect(n.title_user).to.be.a(\"string\"); pm.expect(n.content).to.be.a(\"string\"); pm.expect(n.formatted_date).to.match(/^\\d{2}\\.\\d{2}\\.\\d{4}$/); } });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Неверный параметр",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/notes?userId=abc",
+        "description": "Запустите локальный NotesApi с рабочей БД."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Valid JSON\", () => { pm.response.json(); });",
+              "pm.test(\"Error object\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Сбой БД (выполнить отдельно)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/notes",
+        "description": "Для 500 отдельно отключите подключение к БД, затем восстановите."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 500\", () => pm.response.to.have.status(500));",
+              "pm.test(\"Valid JSON\", () => { pm.response.json(); });",
+              "pm.test(\"Error object\", () => pm.expect(pm.response.json().error).to.be.a(\"string\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

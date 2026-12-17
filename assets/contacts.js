@@ -9,6 +9,12 @@ export function ContactSection({ runtime: { jsx, jsxs } }) {
   return jsxs("section", {
     className: "shell work contacts",
     id: "contacts",
+    // The target does not exist until React mounts on direct hash navigation.
+    ref: (element) => {
+      if (element && window.location.hash === "#contacts") {
+        requestAnimationFrame(() => element.scrollIntoView({ block: "start", behavior: "instant" }));
+      }
+    },
     "aria-labelledby": "contacts-title",
     children: [
       jsxs("h2", {

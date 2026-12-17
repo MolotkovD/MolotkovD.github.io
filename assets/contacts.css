@@ -1,0 +1,74 @@
+.contacts__layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.contacts__profile h3 {
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  letter-spacing: -.042em;
+  line-height: 1.2;
+}
+.contacts__role {
+  margin-top: 12px;
+  max-width: 32ch;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.contacts__location {
+  margin-top: 14px;
+  color: var(--lavender);
+  font-size: .9rem;
+  font-weight: 650;
+}
+.contacts__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.contacts__card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 100px;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  transition: border-color .2s, background-color .2s;
+}
+.contacts__card > div { min-width: 0; }
+.contacts__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 650;
+}
+.contacts__value {
+  display: block;
+  color: var(--text);
+  font-size: .95rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.contacts__arrow {
+  flex: none;
+  color: var(--accent);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.contacts__card:hover {
+  border-color: var(--lavender);
+  background: #221b30;
+}
+@media (width <= 900px) {
+  .contacts__layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+@media (width <= 480px) {
+  .contacts__grid { grid-template-columns: minmax(0, 1fr); }
+  .contacts__card { min-height: 84px; }
+  .nav { flex-wrap: wrap; column-gap: 12px; row-gap: 0; }
+}
